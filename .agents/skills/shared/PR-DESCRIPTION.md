@@ -22,18 +22,20 @@ Use this template even when the repo ships its own PR template, while honoring
 stricter target-repo `AGENTS.md` rules (such as one-way-door declarations):
 
 ````md
-## Problem
+## 🔍 Problem
 
 <1–2 short, blank-line-separated paragraphs: open with the primary system—linked
 to its `GLOSSARY.md` or `CONTEXT.md` heading if present, else `<System name>
 (<what the project does in plain words>)`—and a concrete user or system
 example; then show what is missing or wrong, who it affects, and why it matters.>
 
-## Solution
+## 💡 Solution
 
-<1–2 short, blank-line-separated paragraphs (or up to 5 short bullets): continue
-the example (who changes what, where, and why), state what stays the same and
-any limits, and keep prose ~150 words—not a file catalogue.>
+<1–2 short, blank-line-separated paragraphs (or up to 5 short bullets):
+continue the example by showing what happens differently and why it matters.
+State what stays the same and any limits that affect the outcome. Keep file
+lists and configuration details out of the story. Aim for ~150 words across
+Problem and Solution combined, not a hard cap.>
 
 ```mermaid
 <One ~6–12-node diagram when flow, branching, or state changes; omit if none.>

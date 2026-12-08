@@ -49,23 +49,32 @@ appending chronology):
      earlier dependent slices).
    - **Body:** Follow [NEWCOMER-NARRATIVE.md](NEWCOMER-NARRATIVE.md) and
      [CONCISE-PROSE.md](CONCISE-PROSE.md) for `## Problem` and `## Solution`
-     (link shared `plan.md` sections instead of copying them), and keep
+     (link shared `plan.md` sections instead of copying them).
+     Run the [newcomer check](NEWCOMER-NARRATIVE.md#newcomer-check) with
+     Technical details collapsed before publishing.
+     Keep
      `## Notes` to 1–3 short bullets with one fact per bullet (`Status`, plus
      only active `Gate` or `Blocked by`—omit cleared/`None` fields and put
-     evidence links in `📋 Project metadata`). Collapse
-     supporting content below `---` into `<details>` blocks:
-     `⚙️ <b>Technical details</b>` (`Consumes`/`Produces`, mapping tables,
-     `Acceptance Verification`, `Starting Context`) and
-     `📋 <b>Project metadata</b>` (`Parent Project`, `Artifacts`,
-     `Pull requests`, `M<n>.<m>` milestones, and `## Tasks`). Do not attach
-     artifacts to Slice issues.
+     evidence links in Project metadata). Collapse supporting content
+     below `---` into two `<details>` blocks. Use these exact summary lines:
+     - `<summary>⚙️ <b>Technical details</b></summary>`
+     - `<summary>📋 <b>Project metadata</b></summary>`
+
+     Use `###` headings for groups inside each block: Consumes, Produces,
+     Starting context, and Acceptance verification in Technical details;
+     Milestones and Tasks in Project metadata. Put bullets, tables, or
+     checklists under those headings. Reserve bold lead-ins for single
+     fields such as Parent project, Artifacts, and Pull requests. Do not
+     attach artifacts to Slice issues.
 3. **Task Sub-Issues (`--label task`, `--parent <slice-issue>`):**
    - **Title:** `<slug> / S<N>-T<M>: <Task Title>` (created just-in-time one
      slice at a time by `to-tasks` or `execute-plan`, chained with
      `--blocked-by`).
    - **Body:** Follow [NEWCOMER-NARRATIVE.md](NEWCOMER-NARRATIVE.md) and
-     [CONCISE-PROSE.md](CONCISE-PROSE.md) for `## Problem` and `## Solution`,
-     and keep `## Notes` to 1–3 short bullets with one fact per bullet (only
+     [CONCISE-PROSE.md](CONCISE-PROSE.md) for `## Problem` and `## Solution`.
+     Run the [newcomer check](NEWCOMER-NARRATIVE.md#newcomer-check) with
+     Technical details collapsed before publishing. Keep `## Notes` to
+     1–3 short bullets with one fact per bullet (only
      active `Blocked by`, `Location`, and one-line `Verify`—omit `None`
      fields and put evidence links in `📋 Project metadata`). Collapse
      supporting content below `---` into `<details>`

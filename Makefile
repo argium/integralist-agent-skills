@@ -1,4 +1,4 @@
-.PHONY: install install-agents sync-skills install-claude install-claude-section install-pi install-pi-section install-gemini install-copilot install-opencode install-codex install-swival install-google-workspace-mcp install-tools rules check-google-workspace-mcp update-google-workspace-mcp check-install check-specs
+.PHONY: install install-agents sync-skills install-claude install-claude-section install-pi install-pi-section install-gemini install-copilot install-opencode install-codex install-swival install-google-workspace-mcp install-tools rules check-google-workspace-mcp update-google-workspace-mcp check-install check-skills check-specs
 
 # Every action runs through scripts/step.sh, which prints one status line and
 # swallows the command's output unless it fails — see that file for the modes.
@@ -88,7 +88,7 @@ endif
 	@$(STEP) "nord-contrast.json → ~/.pi/agent/themes/" cp .pi/agent/themes/nord-contrast.json ~/.pi/agent/themes/nord-contrast.json
 	@$(OPINJECT) "mcp.json → ~/.pi/agent/mcp.json" .pi/agent/mcp.json.tmpl ~/.pi/agent/mcp.json
 
-# Regenerate .claude/rules/{go,markdown,mermaid,python,sql,spec-delta}.md from
+# Regenerate .claude/rules/{go,make,markdown,mermaid,python,sql,spec-delta}.md from
 # their canonical skills. The skill SKILL.md bodies are the single source of
 # truth; rules differ only by frontmatter (paths: globs) and relative links
 # rewritten to go through the skills symlink. Run this after editing a
@@ -244,9 +244,26 @@ check-rules:
 check-install:
 	@node --test scripts/tests/install.test.mjs scripts/tests/install-pi-packages.test.mjs scripts/tests/install-pi-cli.test.mjs
 
+.PHONY: check-skill-costs
+check-skill-costs:
+	@node --test .claude/scripts/tests/skill-costs.test.mjs
+
+.PHONY: check-skills
+check-skills:
+	@node --test scripts/tests/check-skills.test.mjs
+	@node scripts/check-skills.mjs
+
 .PHONY: check-code-review
 check-code-review:
 	@node --test .agents/skills/code-review/tests/contracts.test.mjs
+
+.PHONY: check-pr-monitor
+check-pr-monitor:
+	@node --test .agents/skills/pr-monitor/tests/pr-state.test.mjs
+
+.PHONY: check-papercut
+check-papercut:
+	@node --test .agents/skills/papercut-log/tests/log-papercut.test.mjs
 
 .PHONY: check-execute-plan
 check-execute-plan:

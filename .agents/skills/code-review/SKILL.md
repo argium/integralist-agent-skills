@@ -60,15 +60,24 @@ plan or task list for intent review.
    prompts, and completion checks. For behavioural changes (skipping pure docs,
    comment-only, or formatting diffs), also start a separate read-only
    adversarial safety reviewer to read and follow
-   [is-it-safe](../is-it-safe/SKILL.md). For substantial or cross-cutting
-   intent, add
-   a separate spec-and-plan reviewer; otherwise keep those checks with the
-   generalist. Unavailable guidance is not a clean pass.
+   [is-it-safe](../is-it-safe/SKILL.md). When the diff adds or reshapes code
+   modules, interfaces, seams, wrappers/adapters, or structural tests (skipping
+   pure docs, formatting, config-only, or trivial single-function diffs), also
+   start a separate read-only module-design reviewer to read and follow
+   [code-module-design](../code-module-design/SKILL.md) using the protocol's
+   briefing. When the diff adds or modifies `.feature` files or
+   `## Acceptance Criteria` Gherkin blocks, also start a separate read-only
+   blank-slate newcomer spec reviewer using the protocol's briefing. For
+   substantial or cross-cutting intent, add a separate spec-and-plan reviewer;
+   otherwise keep those checks with the generalist. Unavailable guidance is not
+   a clean pass.
 4. **Verify findings.** Have a verifier refute each finding using the protocol.
    Report only verified real findings; keep unresolved questions separate.
 5. **Report.** Use the protocol's report template. Account for every changed
    file, merge duplicate findings, sort by severity, and offer to address
-   actionable findings.
+   actionable findings. If the user approves addressing verified Gherkin
+   clarity findings after the review, read and follow
+   [spec-rewrite](../spec-rewrite/SKILL.md) to run its iterative rewrite loop.
 
 Every selected reviewer must finish `COMPLETE`; every changed file needs
 reviewer coverage or a reason for skipping. Close convention-loading omissions

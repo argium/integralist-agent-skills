@@ -1,14 +1,16 @@
 ---
 name: code-module-design
 description: >-
-  Design deep modules and review existing module boundaries. Use when designing
-  or improving a module's interface, looking for deepening opportunities,
-  deciding where a seam goes, making code more testable or easier for agents to
-  navigate, or when asked how a feature or package is structured, where logic
-  should live, or whether boundaries are clean.
+  Design deep modules and run scoped module-boundary reviews. Use when
+  shaping a module's interface or seam, making a module more testable, or
+  reviewing a specific feature, package, or diff to see how it is
+  structured, where logic should live, or whether boundaries and
+  pass-through wrappers earn their keep. Not for whole-repo scans.
 argument-hint: "[--review] [--target=<path|symbol>] [steering]"
 metadata:
   model-tier: complex
+  source: https://github.com/mattpocock/skills/blob/adadb05629fd2a12717e1db6b4aa698116b6c3c9/skills/engineering/codebase-design/SKILL.md
+  source-status: modified
 ---
 
 Design deep modules: place substantial behaviour behind a small interface,
@@ -16,10 +18,10 @@ choose a clean seam, and test through that interface. Use the vocabulary and
 principles here whenever code is designed or restructured. Deep modules give
 callers leverage and maintainers locality.
 
-**Review mode.** Pass `--review` in any position—or ask how existing code is
-structured, where logic should live, or whether boundaries are clean—to run a
-read-only audit using [REVIEW.md](references/REVIEW.md); change code only when
-asked.
+**Review mode.** Pass `--review` in any position (optionally scoped with
+`--target=<path|symbol>`)—or ask how existing code is structured, where logic
+should live, or whether boundaries are clean—to run a read-only audit using
+[REVIEW.md](references/REVIEW.md); change code only when asked.
 
 ## Vocabulary
 
@@ -66,6 +68,10 @@ Use these terms exactly; the shared vocabulary is deliberate. Prefer them to
   Needing to test past it means the module has the wrong shape.
 - **One adapter is a hypothetical seam; two make it real.** Add a seam only
   when something actually varies across it, typically production and test.
+- **Owned companion packages are movable seams.** Distinguish internal shared
+  libraries your team controls from third-party dependencies. When code under
+  review crosses into a same-org or workspace package, inspect both sides of
+  the seam before proposing a workaround in the caller.
 - **Testable by construction.** Accept dependencies rather than creating them
   inside, and return results rather than mutating shared state, so tests can
   supply inputs and check outputs at the interface.

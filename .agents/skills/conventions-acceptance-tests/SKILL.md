@@ -19,11 +19,15 @@ directly, keep step implementations and fixtures by the test code, and select
 the suite's owned features. Empty selections, undefined steps, and pending
 steps must fail. Test single-function behaviour with ordinary unit tests.
 
-**Before writing.** Read [SPEC-FORMAT.md](../shared/SPEC-FORMAT.md) for feature
-placement and migration, and [TEST-CONTRACTS.md](../shared/TEST-CONTRACTS.md)
-for assertions. For Go/Godog wiring, also read
-[ACCEPTANCE.md](../go-testing/references/ACCEPTANCE.md). For Make/Bash workflow tests,
-read [SHELL.md](references/SHELL.md) before implementing command steps.
+**Before writing.** Read [SPEC-FORMAT.md](../shared/SPEC-FORMAT.md) for
+feature placement, migration, plain-English scenario clarity, and correctness
+(including its [newcomer check](../shared/SPEC-FORMAT.md#newcomer-check) and
+[correctness check](../shared/SPEC-FORMAT.md#correctness-check)),
+[voice-product](../voice-product/SKILL.md), and
+[TEST-CONTRACTS.md](../shared/TEST-CONTRACTS.md) for assertions. For Go/Godog
+wiring, also read [ACCEPTANCE.md](../go-testing/references/ACCEPTANCE.md). For
+Make/Bash workflow tests, read [SHELL.md](references/SHELL.md) before
+implementing command steps.
 
 **Make the code follow the feature.** Register shared `Background` steps
 first. Then group scenarios in feature-file order, with exact `Rule` and
@@ -43,7 +47,12 @@ guarantee. If shared setup already establishes a condition, verify it rather
 than register a successful no-op. Leave unfinished steps pending so the suite
 fails. Stub external dependencies, not accepted behaviour; observe real
 calls only when the contract requires them. Before asserting that no call
-occurred, prove the intended request or command reached the subject.
+occurred, prove the intended request or command reached the subject. If
+checking a living scenario against
+[the correctness check](../shared/SPEC-FORMAT.md#correctness-check) reveals
+broken, drifted, or toothless behaviour, stop and read and follow
+[spec-delta](../spec-delta/SKILL.md) rather than writing a test that locks in
+a defect.
 
 **Isolate scenarios.** Create or reset state for each scenario or in its
 Background. Give each scenario its own workspace, dependency observations,

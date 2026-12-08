@@ -4,7 +4,7 @@ description: >-
   Open a GitHub pull request for the current branch. Use when the user asks to
   create, open, or write a PR.
 allowed-tools: Bash(git diff:*), Bash(git log:*), Bash(git status:*), Bash(git branch --show-current), Bash(git merge-base:*), Bash(gh pr view:*), Bash(mmdc:*)
-argument-hint: "[--draft] [--monitor-auto] [steering]"
+argument-hint: "[--draft] [--monitor-fix-and-push] [steering]"
 metadata:
   model-tier: moderate
 ---
@@ -12,9 +12,9 @@ metadata:
 Open a ready-for-review PR for the current branch unless the user passes
 `--draft` to this skill. Only that explicit flag permits a draft PR.
 This rule overrides any draft guidance in linked references. Title and body
-approval always stays interactive; pass `--monitor-auto` to forward `--auto`
-to [pr-monitor](../pr-monitor/SKILL.md) if background monitoring finds
-issues.
+approval always stays interactive. Background monitoring includes check-run
+annotations. Pass `--monitor-fix-and-push` to authorize follow-up commits,
+pushes, and review updates if monitoring finds verified issues.
 
 1. **Check the branch.** On the default branch, ask whether to create a
    branch by reading and following [branch](../branch/SKILL.md) or stop. If an
@@ -30,13 +30,13 @@ issues.
    referenced by `#<n>` or URL), read and follow
    [GITHUB-ISSUES.md](../shared/GITHUB-ISSUES.md) to use GitHub Issues and
    Issue Artifacts instead of `projects/`.
-3. **Review the draft as a newcomer.** Run the newcomer check from
-   [NEWCOMER-NARRATIVE.md](../shared/NEWCOMER-NARRATIVE.md): does `Problem`'s
-   first sentence link the primary system to `GLOSSARY.md`/`CONTEXT.md` or
-   state what the project does in plain words (checking `README.md` if
-   needed), link defined terms instead of repeating glosses, tuck dense
-   inventories into `Notes` or `<details>`, and obey repo `AGENTS.md` rules?
-   If not, revise and recheck before showing it.
+3. **Review the draft as a newcomer.** Run the
+   [newcomer check](../shared/NEWCOMER-NARRATIVE.md#newcomer-check) on
+   `Problem` and `Solution` without relying on `Notes` or `<details>`.
+   Link defined terms on first use to their `GLOSSARY.md` or `CONTEXT.md`
+   entries instead of repeating definitions. Keep enough context for the
+   story to make sense without opening the links. Check the draft against
+   the repo's `AGENTS.md`. Revise and recheck before showing it.
 4. **Get approval.** Show the title and body, then wait for approval. Do not
    open the PR before approval.
 5. **Open it.** If there's no upstream, run `git push -u origin <branch>`.
@@ -55,9 +55,9 @@ issues.
    background subagents are unavailable). Have it read and follow
    [pr-monitor](../pr-monitor/SKILL.md) in read-only mode (watch CI and the
    post-CI bot window, then collect and triage any failures or feedback via
-   `steps 1–2` without editing files or writing to GitHub) for the new PR
-   URL. When it finishes:
+   `steps 1–2` without editing files or writing to GitHub) for the new PR URL. When
+   it finishes:
    - If green and quiet, report the clean PR state.
-   - If issues arrive, show the verified findings—or, when `--monitor-auto`
-     was passed, run `pr-monitor` with `--pr=<url> --auto` (honouring its
-     hard stops if the checkout moved or is dirty).
+   - If issues arrive, show the verified findings—or, when `--monitor-fix-and-push`
+     was passed, run `pr-monitor` with `--pr=<url> --fix-and-push`
+     (honouring its hard stops if the checkout moved or is dirty).

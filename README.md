@@ -78,6 +78,7 @@ https://www.integralist.co.uk/posts/how-i-use-ai/
 | [**skill-rewrite**](.agents/skills/skill-rewrite/SKILL.md)                                 | Rewrite a skill to be short and readable without losing its core behaviour.                              |
 | [**slack**](.pi/agent/skills/slack/SKILL.md) 🥧                                            | Send, edit, and delete Slack messages in Pi without the attribution footer.                              |
 | [**spec-delta**](.agents/skills/spec-delta/SKILL.md)                                       | Record a living-spec behaviour change as a project spec with a Behavioural Delta.                        |
+| [**spec-rewrite**](.agents/skills/spec-rewrite/SKILL.md)                                   | Audit and iteratively rewrite Gherkin acceptance criteria for newcomer context and plain English.        |
 | [**spike**](.agents/skills/spike/SKILL.md)                                                 | Run a throwaway Go spike to settle an empirical backend design unknown.                                  |
 | [**stacked-prs**](.agents/skills/stacked-prs/SKILL.md)                                     | Create and manage dependent PRs with the official `gh stack` extension.                                  |
 | [**summarize**](.agents/skills/summarize/SKILL.md)                                         | Summarise a session, file, URL, plan, or diff in a scannable shape, or format a PR/Slack/email update.   |
@@ -271,3 +272,16 @@ keys.
 | `disable-model-invocation` | `SKILL.md`   | Prevents auto-invocation; user must call the skill explicitly       |
 | `arguments`                | `SKILL.md`   | Structured argument definitions for a slash command                 |
 | `paths`                    | `rules/*.md` | Glob patterns that auto-load a rule when matching files are touched |
+
+### Skill provenance
+
+`metadata.source` links to the upstream skill at a specific commit.
+`metadata.source-status` describes how this repository used that source:
+
+- `unchanged`: Imported without changing the skill's instructions.
+- `modified`: Imported and adapted locally, even if renamed.
+- `derived`: Split out locally from an imported skill. Link to the upstream
+  ancestor, not a later skill with the same name.
+
+Omit these fields when no upstream skill is verified. Shared ideas or a
+matching name alone do not establish provenance.

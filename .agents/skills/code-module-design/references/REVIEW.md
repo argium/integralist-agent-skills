@@ -11,12 +11,18 @@ domain terms from `GLOSSARY.md`, and
 ## 1. Scope
 
 Resolve the target from the user's file, diff, PR, feature, or package. If
-none is clear, ask which code to map. For a PR or diff, follow callers,
-dependencies, and neighbouring modules only as far as needed to establish
-ownership; do not scan the whole codebase. Read nearby package docs,
-`GLOSSARY.md`, and ADRs. If only `CONTEXT.md` exists, use it and note it is
-the legacy glossary. Continue when you can name the code being traced and its
-neighbours.
+none is clear, ask which code to map; for a repo-wide scan, suggest
+[improve-codebase-architecture](../../improve-codebase-architecture/SKILL.md)
+instead. For a PR or diff, follow callers, dependencies, and neighbouring
+modules only as far as needed to establish ownership; do not scan the whole
+codebase. Read nearby package docs, `GLOSSARY.md`, and ADRs. If only
+`CONTEXT.md` exists, use it and note it is the legacy glossary. Continue when
+you can name the code being traced and its neighbours. When the target
+imports an owned internal library (such as a workspace or same-org package
+in the dependency manifest), inspect its relevant code read-only from a
+sibling checkout, local dependency cache, or vendored source so you see both
+sides of the seam; if the source is unreachable, record the uninspected side
+under Unknowns instead of treating it as a fixed external dependency.
 
 ## 2. Map the current state
 
@@ -48,14 +54,20 @@ Use source evidence to check:
   types, and imports—not its name alone.
 - Whether callers coordinate several shallow modules that one deeper module
   could own behind a smaller interface.
+- Whether deleting a module would remove complexity rather than push it onto
+  callers (the Deletion test), indicating a pass-through wrapper to inline or
+  delete.
 - Whether logic sits with the concept it changes or leaks into a caller,
   shared utility, or unrelated package.
 - Whether a likely change to a format, policy, or default requires edits in
   several modules, or callers must know an implementation detail.
 - Whether callers handle an ordinary case or configuration choice that the
   owning module could handle once.
+- Whether sequential stages (such as middleware or pipeline steps) rely on
+  implicit execution order or untyped shared context instead of an explicit
+  interface.
 - Whether dependencies cross the seam in the right direction, and whether a
-  proposed seam has a second adapter to justify it.
+  seam—existing or proposed—has a second adapter to justify it.
 - Whether moving logic would improve locality or leverage without pushing
   complexity onto callers.
 - Whether the module's tests reach it through its interface, or pin internal
