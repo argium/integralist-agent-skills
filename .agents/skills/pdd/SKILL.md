@@ -5,7 +5,6 @@ description: >-
   Design documents, one approval stage per run. Use when Product and
   Engineering need agreed scope, an evaluated solution direction, and an
   approved system design before engineering specs and plans.
-disable-model-invocation: true
 argument-hint: "[--project=<path|#issue|url>] [--milestone=<name>] [--github] [steering]"
 metadata:
   model-tier: complex

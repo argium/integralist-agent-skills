@@ -1,7 +1,6 @@
 ---
 name: next-slice
 description: Work through every task in one slice of a plan or task list.
-disable-model-invocation: true
 argument-hint: "[--plan=<path|#issue|url>] [--slice=<N>] [--github] [steering]"
 metadata:
   model-tier: moderate

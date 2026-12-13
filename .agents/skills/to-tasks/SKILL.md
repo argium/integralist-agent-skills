@@ -3,7 +3,6 @@ name: to-tasks
 description: >-
   Write a step-by-step task list from a plan file or this session's
   discussion.
-disable-model-invocation: true
 argument-hint: "[--plan=<path|#issue|url>] [--github] [--slice=<N>] [steering]"
 metadata:
   model-tier: complex

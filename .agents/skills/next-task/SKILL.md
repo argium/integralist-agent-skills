@@ -1,7 +1,6 @@
 ---
 name: next-task
 description: Work on the next task in a plan or task list.
-disable-model-invocation: true
 argument-hint: "[--plan=<path|#issue|url>] [--github] [steering]"
 metadata:
   model-tier: moderate
