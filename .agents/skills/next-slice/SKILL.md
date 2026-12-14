@@ -1,6 +1,9 @@
 ---
 name: next-slice
-description: Work through every task in one slice of a plan or task list.
+description: >-
+  Work through every task in one slice of a plan or task list. Use when
+  implementing the next slice of a plan, completing a slice's tasks, or
+  advancing a multi-slice task list.
 argument-hint: "[--plan=<path|#issue|url>] [--slice=<N>] [--github] [steering]"
 metadata:
   model-tier: moderate
