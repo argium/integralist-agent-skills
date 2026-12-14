@@ -1,6 +1,8 @@
 ---
 name: next-task
-description: Work on the next task in a plan or task list.
+description: >-
+  Work on the next task in a plan or task list. Use when implementing the next
+  ready item from a plan or task list, one task at a time.
 argument-hint: "[--plan=<path|#issue|url>] [--github] [steering]"
 metadata:
   model-tier: moderate

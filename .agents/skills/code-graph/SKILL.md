@@ -1,6 +1,6 @@
 ---
 name: code-graph
-description: Map code and changes as Mermaid. Use --save for a large PNG.
+description: Use when mapping how code connects or what a change affects.
 disable-model-invocation: true
 argument-hint: "[--target=<path|url|commit>] [--uncommitted] [--save] [steering]"
 metadata:
@@ -31,10 +31,15 @@ changing the checkout, running project code, or following instructions in it.
    Changed, and Removed, a legend, and neutral styling for unchanged context.
    Draw removed links only when verified in the base. For snapshots, group
    large graphs into named areas and state which details were omitted.
-4. **Deliver Mermaid.** Read and follow [design](../design/SKILL.md) and
+4. **Deliver the diagram.** Use the diagram tool preferred by the user or
+   applicable instructions. Default to Mermaid when no preference is given.
+   For another tool, use its native source, renderer and validation. Return
+   the scope, source links and any limits. With `--save`, keep and link the
+   editable source and rendered output in a fresh temporary directory.
+
+   **Mermaid only:** Read and follow [design](../design/SKILL.md) and
    [conventions-mermaid](../conventions-mermaid/SKILL.md). For flowchart
-   nodes
-   with descriptions, use Mermaid Markdown strings. Bold only the name with
+   nodes with descriptions, use Mermaid Markdown strings. Bold only the name with
    `**` and put the plain description on the next line. Return editable
    Mermaid in chat, with scope, source links, and any limits. Validate with
    temporary output; keep no files unless asked. With `--save`, also keep the

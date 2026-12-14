@@ -1,8 +1,9 @@
 ---
 name: to-tasks
 description: >-
-  Write a step-by-step task list from a plan file or this session's
-  discussion.
+  Write a step-by-step task list from a plan file or this session's discussion.
+  Use when breaking a plan into executable tasks or compiling a task list
+  before implementation.
 argument-hint: "[--plan=<path|#issue|url>] [--github] [--slice=<N>] [steering]"
 metadata:
   model-tier: complex

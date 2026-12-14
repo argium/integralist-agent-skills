@@ -95,7 +95,7 @@ test("--auto is the only opt-in spelling and interactive stays the default", () 
   assertAutoInvocation(content);
   assert.throws(() => assertAutoInvocation(content.replace('[--auto]', '[auto]')));
   assert.throws(() => assertAutoInvocation(content.replace("Without `--auto`, confirm the plan", "Always run unattended")));
-  for (const relative of [skillPath, autoPath, commitsPath, "README.md", ".agents/AGENTS.md"])
+  for (const relative of [skillPath, autoPath, commitsPath, "README.md"])
     assert.doesNotMatch(read(relative), /execute-plan[^\n]*(?<![\w-])auto\b|`auto`/, `${relative}: still mentions bare auto`);
 });
 

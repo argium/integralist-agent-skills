@@ -1,10 +1,8 @@
 ---
 name: clarify
 description: >-
-  Turn an under-specified request into a clear brief before acting. Use
-  whenever a task leaves room to guess—missing goal, pass/fail check, scope,
-  examples, target location, or multiple valid approaches—without needing a
-  full grilling session. Also use when another skill hits an ambiguous ask.
+  Use when a missing fact or unresolved choice materially changes the outcome
+  and the request, repository, and established defaults do not settle it.
 metadata:
   model-tier: moderate
 ---
@@ -26,5 +24,4 @@ Follow [EXECUTIVE-SCAFFOLDING.md](../shared/EXECUTIVE-SCAFFOLDING.md).
 
    Suggest a default for each question so the user can confirm in a word. If
    deep design trade-offs surface, hand off to [grilling](../grilling/SKILL.md).
-3. **Restate and go.** Restate the settled goal, check, and target in a few
-   lines, then start (or confirm a plan first for non-trivial changes).
+3. **Restate and go.** State the settled goal, check, and target. Start the requested work.
