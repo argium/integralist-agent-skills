@@ -121,13 +121,13 @@ https://www.integralist.co.uk/posts/how-i-use-ai/
 # Everything
 make install
 
-# Shared agent instructions and skills only
+# Shared agent skills only
 make install-agents
 
-# Pi: installs Pi, configured packages, shared instructions, and settings
+# Pi: installs Pi, configured packages, and settings
 make install-pi
 
-# Claude Code: copies CLAUDE.md, rules, agents, scripts, and mods to ~/.claude/,
+# Claude Code: copies rules, agents, scripts, and mods to ~/.claude/,
 # then symlinks ~/.claude/skills → ~/.agents/skills
 make install-claude
 

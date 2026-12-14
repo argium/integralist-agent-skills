@@ -17,7 +17,6 @@ endif
 install-agents:
 	@$(STEP) --section "Agents"
 	@mkdir -p ~/.agents
-	@$(STEP) "AGENTS.md → ~/.agents/AGENTS.md" cp .agents/AGENTS.md ~/.agents/AGENTS.md
 	@$(STEP) "skills/ → ~/.agents/skills/ (preserving synced/)" rsync -a --delete --exclude='/synced/' .agents/skills/ ~/.agents/skills/
 
 sync-skills:
@@ -77,7 +76,6 @@ install-pi-section:
 	@$(STEP) "auto-suggest.json → ~/.pi/agent/auto-suggest.json" cp .pi/agent/auto-suggest.json ~/.pi/agent/auto-suggest.json
 	@PI_INSTALL_JOBS=$(PI_INSTALL_JOBS) PKG_TIMEOUT=$(PKG_TIMEOUT) node scripts/install-pi-packages.mjs $(PI_PACKAGES)
 	@mkdir -p ~/.pi/agent/themes
-	@$(STEP) "AGENTS.md → ~/.pi/agent/AGENTS.md" cp .agents/AGENTS.md ~/.pi/agent/AGENTS.md
 	@$(STEP) "hooks.json → ~/.pi/agent/hooks.json" cp .pi/agent/hooks.json ~/.pi/agent/hooks.json
 ifeq ($(PI_MODELS),true)
 	@$(STEP) "models.json → ~/.pi/agent/models.json" cp .pi/agent/models.json ~/.pi/agent/models.json
@@ -100,7 +98,7 @@ rules:
 
 # Claude reads ~/.claude. Skills are NOT copied — they live in ~/.agents/skills
 # and ~/.claude/skills is a symlink to them (single source of truth). Only the
-# Claude-only assets (CLAUDE.md pointer, rules, agents, scripts) are copied.
+# Claude-only assets (rules, agents, scripts, mods) are copied.
 # Rules are regenerated first so the installed copies match the skills.
 #
 # settings.json holds the AWS Bedrock account ID, so it's committed as a
@@ -117,7 +115,6 @@ install-claude: install-agents rules install-tools
 install-claude-section:
 	@$(STEP) --section "Claude"
 	@mkdir -p ~/.claude
-	@$(STEP) "CLAUDE.md → ~/.claude/CLAUDE.md" cp .claude/CLAUDE.md ~/.claude/CLAUDE.md
 	@$(STEP) "rules/ → ~/.claude/rules/" rsync -a --delete .claude/rules/ ~/.claude/rules/
 	@$(STEP) "agents/ → ~/.claude/agents/" cp -r .claude/agents/ ~/.claude/agents/
 	@$(STEP) "scripts/ → ~/.claude/scripts/" cp -r .claude/scripts/ ~/.claude/scripts/
