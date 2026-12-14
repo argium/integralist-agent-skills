@@ -15,8 +15,9 @@ shape, and `git commit -F <file>`. Start with `git status --short --branch`
 and `git diff HEAD`.
 
 **Branch protection.** On `main` or `master`, warn and ask for approval before
-committing unless `--force` is passed. If they decline, use
-[branch](../branch/SKILL.md) to create a branch, then continue.
+committing unless `--force` is passed or the repository is in the user's personal
+account ("argium"). If they decline, use [branch](../branch/SKILL.md) to create
+a branch, then continue.
 
 **Staging.** If the tree is clean, say so and stop. If files are already
 staged, ask whether to commit only those or everything; treat the existing
