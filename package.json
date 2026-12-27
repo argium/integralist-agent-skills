@@ -15,6 +15,7 @@
       ".agents/skills/distill",
       ".agents/skills/grill-with-docs",
       ".agents/skills/handoff",
+      ".agents/skills/hunk",
       ".agents/skills/is-it-safe",
       ".agents/skills/next-slice",
       ".agents/skills/next-task",
