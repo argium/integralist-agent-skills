@@ -61,6 +61,33 @@ text is legible, nothing is clipped, and the diagram is not a thin strip. If
 `mmdc` is missing, install it with
 `npm install -g @mermaid-js/mermaid-cli`.
 
+## Show in chat
+
+Some terminals render `mermaid` fences, which hides the source. In chat, put
+the source in a `text` fence so it stays copyable, and put one link line
+directly under the fence:
+
+````md
+```text
+flowchart TD
+    A[Request] --> B[Response]
+```
+[Open in mermaid.live](https://mermaid.live/edit#pako:...)
+````
+
+Build the URL with
+[mermaid_live_url.py](../skills/conventions-mermaid/scripts/mermaid_live_url.py),
+resolved to an absolute path; it needs only Python 3:
+
+```bash
+python3 "$script" < "/tmp/diagram-${id}.mmd"
+```
+
+Decode the URL with `python3 "$script" --decode '<url>'`. Include the link
+only if the decoded source matches the fence. If the helper is unavailable or
+the check fails, show the source without a link. Do not construct the URL by
+hand. Files meant for GitHub or HTML keep `mermaid` fences and no link.
+
 ## Saving an image
 
 Only save an image when the user asks to save one, keep a copy, or put it on

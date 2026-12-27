@@ -17,7 +17,7 @@ https://www.integralist.co.uk/posts/how-i-use-ai/
 
 | Skill                                                                                      | Description                                                                                              |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| [**acp**](.agents/skills/acp/SKILL.md)                                                     | Approve the change, commit on the current branch, and push to the matching branch on `origin`. |
+| [**acp**](.agents/skills/acp/SKILL.md)                                                     | Approve, commit, push to `origin`, and reply to and resolve addressed automated PR threads.              |
 | [**agents-md**](.agents/skills/agents-md/SKILL.md)                                         | Make `AGENTS.md` canonical and point `CLAUDE.md` and `GEMINI.md` to it.                                  |
 | [**architect**](.agents/skills/architect/SKILL.md)                                         | Turn an idea into research, a specification, and an implementation plan.                                 |
 | [**bcp**](.agents/skills/bcp/SKILL.md)                                                     | Create a branch, commit changes, and open a PR or submit its stack.                                      |
@@ -45,6 +45,7 @@ https://www.integralist.co.uk/posts/how-i-use-ai/
 | [**eval**](.agents/skills/eval/SKILL.md)                                                   | Create and run skill evaluations, then compare with the previous run.                                    |
 | [**execute-plan**](.agents/skills/execute-plan/SKILL.md)                                   | Compile, delegate, verify, and correct one plan slice at a time without model switching.                 |
 | [**explain-code**](.agents/skills/explain-code/SKILL.md)                                   | Explain what code does and why it matters to a newcomer, with a small visual.                            |
+| [**explain-thread**](.agents/skills/explain-thread/SKILL.md)                               | Explain a technical thread or cryptic comment to a newcomer, unpacking unspoken context.                 |
 | [**fix-failing-tests**](.agents/skills/fix-failing-tests/SKILL.md)                         | Diagnose supplied test failures, then fix them interactively.                                            |
 | [**git-metadata**](.agents/skills/git-metadata/SKILL.md)                                   | Analyze Git history for churn, ownership risk, defect clusters, velocity, and crises.                    |
 | [**go-testing**](.agents/skills/go-testing/SKILL.md)                                       | Write Go unit, integration, fuzz, and benchmark tests.                                                   |
@@ -52,7 +53,7 @@ https://www.integralist.co.uk/posts/how-i-use-ai/
 | [**grill-with-docs**](.agents/skills/grill-with-docs/SKILL.md)                             | Grill an idea while updating its glossary and ADRs.                                                      |
 | [**grilling**](.agents/skills/grilling/SKILL.md)                                           | Stress-test assumptions through a structured, relentless interview.                                      |
 | [**handoff**](.agents/skills/handoff/SKILL.md)                                             | Summarize the current session for another agent.                                                         |
-| [**hunk**](.agents/skills/hunk/SKILL.md)                                                   | Drive a live Hunk TUI session for interactive local and remote PR code reviews.                          |
+| [**herdr-control**](.agents/skills/herdr-control/SKILL.md)                                 | Open, arrange, or inspect Herdr spaces, tabs, and panes.                                                 |
 | [**improve-codebase-architecture**](.agents/skills/improve-codebase-architecture/SKILL.md) | Scan a codebase for deepening opportunities, present a visual HTML report, and grill through candidates. |
 | [**incident-report**](.agents/skills/incident-report/SKILL.md)                             | Write an incident report from the session's debugging evidence.                                          |
 | [**is-it-safe**](.agents/skills/is-it-safe/SKILL.md)                                       | Assess the worst credible consequence of committing or merging a change.                                 |
@@ -84,9 +85,11 @@ https://www.integralist.co.uk/posts/how-i-use-ai/
 | [**summarize**](.agents/skills/summarize/SKILL.md)                                         | Summarise a session, file, URL, plan, or diff in a scannable shape, or format a PR/Slack/email update.   |
 | [**systematic-debugging**](.agents/skills/systematic-debugging/SKILL.md)                   | Find root causes through a four-phase debugging workflow.                                                |
 | [**talking-points**](.agents/skills/talking-points/SKILL.md)                               | Rank recurring Slack topics from you and your team for a retro or 1:1.                                   |
-| [**teach**](.agents/skills/teach/SKILL.md)                                                 | Teach a concept using persistent lessons, missions, and progress records.                                |
+| [**teach**](.agents/skills/teach/SKILL.md)                                                 | Tutor in chat to mastery through diagnostic placement, questions, a 0–5 skill map, and spaced review.    |
+| [**teach-course**](.agents/skills/teach-course/SKILL.md)                                   | Teach a concept using persistent lessons, missions, and progress records.                                |
 | [**teach-with-slides**](.agents/skills/teach-with-slides/SKILL.md)                         | Teach a topic or concept through an educational slide deck.                                              |
 | [**tech-docs**](.agents/skills/tech-docs/SKILL.md)                                         | Write or improve concise, maintainable technical documentation.                                          |
+| [**tla-model**](.agents/skills/tla-model/SKILL.md)                                         | Model concurrent, distributed, or security-critical protocols in TLA+ and check them with TLC.           |
 | [**to-adr**](.agents/skills/to-adr/SKILL.md)                                               | Extract genuine architecture decisions into standalone ADRs.                                             |
 | [**to-plan**](.agents/skills/to-plan/SKILL.md)                                             | Write a plan of vertical slices, outcome milestones, dependencies, and PR grouping.                      |
 | [**to-prd**](.agents/skills/to-prd/SKILL.md)                                               | Extract product goals, scope, and success measures into a PRD.                                           |
@@ -244,6 +247,7 @@ The Design document is not the same artifact as `plan.md`:
 | [**code-review**](.agents/skills/code-review/SKILL.md)               | Code or a diff exists and you want defects identified                              | Verified findings and open questions                                               |
 | [**council**](.pi/agent/skills/council/SKILL.md) 🥧                  | A change is in place and you want a quick second opinion from other providers      | Cross-model findings, disagreements, and missed risks                              |
 | [**explain-code**](.agents/skills/explain-code/SKILL.md)             | You are new to the repo and want to understand what code does and why it is useful | Concise Problem/Solution explanation, visual, and optional PR-author clarification |
+| [**explain-thread**](.agents/skills/explain-thread/SKILL.md)         | A technical thread or specific comment did not land and you need the backstory     | Newcomer Problem/Proposal explanation, stated vs. inferred notes, optional visual  |
 | [**is-it-safe**](.agents/skills/is-it-safe/SKILL.md)                 | You need the worst credible outcome of committing or merging a change              | Verdict and evidence-backed impact path                                            |
 | [**precedent**](.agents/skills/precedent/SKILL.md)                   | Work is correct and you want it to match the project's own patterns                | Divergences citing the peer that sets each pattern                                 |
 | [**decide**](.agents/skills/decide/SKILL.md)                         | You must choose between consequential options                                      | Durable decision memo and recommendation                                           |
@@ -254,6 +258,7 @@ Common sequences:
 - Unclear problem space: **perspectives** → **decide**
 - Consequential engineering choice: **decide**
 - Understand a PR, commit, or local code before reviewing: **explain-code**
+- Understand a technical Slack or GitHub thread (or one cryptic reply): **explain-thread**
 - Find defects in a pull request or local diff: **code-review**
 - New code that works but may not look like its neighbours: **precedent**
 - Quick meeting or brainstorming pass: **perspectives**

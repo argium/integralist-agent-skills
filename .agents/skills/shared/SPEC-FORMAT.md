@@ -114,11 +114,12 @@ GOOD (plain context + exact contract literals):
 Write one `Feature:` per `.feature` file, named for the capability rather than
 a delivery slice. Beneath `Feature:`, write 2–4 plain lines explaining what the
 capability does in the product, who uses it, and why this boundary matters so a
-newcomer can orient without reading code. Beneath `Rule:`, add 1–2 plain lines
-stating the business guarantee when the rule title alone is not self-evident.
-Descriptions do not test requirements; express every enforceable contract or
-invariant in scenarios. Leave out project metadata, Markdown headings, and code
-fences.
+newcomer can orient without reading code. Note any enduring non-goals it
+deliberately excludes so future changes do not undo them. Beneath `Rule:`, add
+1–2 plain lines stating the business guarantee when the rule title alone is not
+self-evident. Descriptions do not test requirements; express every enforceable
+contract or invariant in scenarios. Leave out project metadata, Markdown
+headings, and code fences.
 
 ```gherkin
 Feature: {capability}
@@ -139,14 +140,16 @@ Reread the `.feature` file (or fenced Gherkin block) without repo memory, using
 only root `GLOSSARY.md` (or `CONTEXT.md`) alongside it:
 
 1. Does `Feature:` orient a newcomer to what the capability does, who uses it,
-   and why this boundary matters?
+   why this boundary matters, and any enduring non-goals?
 2. Does each `Rule:` and `Background` provide the business context needed to
-   read its scenarios without opening source code?
-3. In every scenario, can a newcomer spot the actor, action, and observable
-   outcome in plain English without decoding unexplained acronyms, internal
-   jargon, or implementation steps?
-4. Are steps concise while keeping exact contract values (statuses, error
-   codes, field names, timing) and behaviour intact?
+   read its scenarios without opening source code, including what risk the rule
+   prevents when not obvious?
+3. In every scenario, can a newcomer spot the actor (named consistently across
+   scenarios), action, and observable outcome in plain English without decoding
+   unexplained acronyms, internal jargon, or implementation steps?
+4. Are steps and `Examples:` tables concise and readable (clear column headers
+   and meaningful values, not cryptic codes) while keeping exact contract
+   values (statuses, error codes, field names, timing) and behaviour intact?
 
 If a newcomer would need to read code or ask what a term means to understand
 the contract, rewrite and recheck.
@@ -194,11 +197,12 @@ Record any required checks that cannot run as verification gaps.
 ## Placement and lifecycle
 
 Keep the change's problem, solution, scope, and rationale in the project spec;
-put lasting operational instructions in a README or runbook and durable
-architectural rationale in an ADR. Link these from the feature description
-when useful. Planning identifies target living specs without publishing
-unbuilt behaviour as current truth. Implementation updates the living features
-and their acceptance tests together.
+put lasting operational instructions in a README or runbook, enduring
+capability non-goals in the living `Feature:` description (or `AGENTS.md` WHY),
+and durable architectural rationale in an ADR. Link these from the feature
+description when useful. Planning identifies target living specs without
+publishing unbuilt behaviour as current truth. Implementation updates the
+living features and their acceptance tests together.
 
 ## Migration
 

@@ -28,6 +28,25 @@
 Done when the exact diff and baseline are identified, or the report says why
 they couldn't be.
 
+## Acceptance review
+
+Review all changed criteria and find unchanged ones governing the affected
+behaviour in living specs, project specs, linked issues and the PR description.
+Compare removed or weakened criteria with the base and documented intent.
+
+For each applicable criterion, compare the expected outcome with what the
+reviewed revision does. Trace the implementation and inspect the tests. Cite
+the criterion and evidence. Distinguish a specified trade-off from a mismatch.
+Check prose directly. For Gherkin, audit both correctness and newcomer clarity
+using the reviewed revision (the base for removals), not just the PR diff.
+
+A behavioural mismatch, contradictory or untestable criterion, or ambiguity
+that prevents verification warrants at least `HOLD`. Editorial issues alone
+are a note. If required evidence or an audit is unavailable, report the gap
+and use `UNKNOWN` unless a confirmed issue already warrants `HOLD` or `STOP`.
+Distinguish confirmed absence (apply the spec gate) from inaccessible
+evidence (`UNKNOWN` unless another finding already blocks the change).
+
 ## Four safety lenses
 
 Scan the full diff and intent against all four lenses as triage prompts, not a
@@ -43,35 +62,27 @@ lens 3's spec/acceptance-test and PR CI checks when the caller owns them.
    keys, unsafe zero-values), and blast-radius controls (timeouts, retries,
    kill switches, rollback limits).
 3. **Specs, tests, and CI evidence:**
-   - **Spec gate (behavioural changes only):** Pure internal refactors, docs,
-     formatting, and non-behavioural tooling are exempt. When a change adds or
-     alters observable system-boundary behaviour (API, CLI, handler, or
-     user-visible workflow) without adding or updating a living spec
-     (`docs/specs/*.feature`) or project spec: return **`HOLD`** if the repo
-     maintains `docs/specs/` or repo instructions require specs; otherwise
-     record a **`🔵 NOTE`** on `PROCEED` rather than blocking.
-   - **Acceptance-test gate:** Whenever a spec (`.feature` file or acceptance
-     criteria) is added or updated, verify that real acceptance tests are wired
-     to validate those scenarios (not missing, skipped, undefined, or returning
-     pending). If none validate it, return **`HOLD`**—never `STOP`, since
-     repos may be in flux—warning that acceptance criteria exist without
-     validation.
-   - **Spec quality audit (changed Gherkin only):** Whenever the diff adds or
-     modifies `.feature` files or `## Acceptance Criteria` Gherkin blocks (and
-     not in subagent mode), read and follow
-     [spec-rewrite](../../spec-rewrite/SKILL.md) with `--audit-only` on the
-     changed Gherkin only. Correctness defects (contradictory, impossible, or
-     unfalsifiable scenarios) or ambiguity that makes the contract unreadable
-     return **`HOLD`**; editorial clarity findings (unexplained jargon,
-     missing `Feature:`/`Rule:` background, or verbose steps) become a
-     **`🔵 NOTE`** suggesting `spec-rewrite` rather than blocking.
+   - **Acceptance criteria (required):** A spec states what should happen.
+     For every observable behaviour the diff adds, changes or removes, find
+     the covering criteria in a living or project spec. If any behaviour is
+     missing from the spec, return at least `HOLD`, even in a repository
+     without a specs directory. Tests and PR summaries cannot replace a spec.
+     A fix that restores already specified behaviour needs no spec edit.
+     Non-behavioural changes are exempt from this requirement.
+   - **Acceptance tests (non-blocking):** Tests check what actually happens.
+     For each applicable criterion, check for a test that exercises it.
+     Missing, skipped, undefined or pending tests are a 🔵 **NOTE**. Missing
+     coverage alone never blocks the change or prevents the spec audit.
+     Assess failing CI and weakened tests separately.
    - **CI and test honesty:** For PRs, check `gh pr checks` for failing,
      pending, or newly skipped checks. Flag deleted or disabled tests,
      weakened assertions, or tests that mock out the changed behaviour.
 4. **Scope and trust-boundary hygiene:** Flag unexpected high-blast-radius
    files (`.github/workflows/`, auth/middleware, Terraform/Helm/Docker/infra,
    lockfiles, dependency upgrades, build scripts) and material behaviour
-   changes contradicting or absent from the PR title and body.
+   changes contradicting or absent from the PR title and body. Check repo
+   instructions and local policy files (when present) for declared critical
+   paths, system invariants, or break-glass overrides.
 
 ## Trace and disprove
 
